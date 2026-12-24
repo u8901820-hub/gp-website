@@ -1,0 +1,6 @@
+{
+  "name": "Gautham Srinivas Physiotherapy",
+  "description": "Personalized physiotherapy, orthopedic rehabilitation, sports recovery, online appointment booking, and full cloud-synced clinic management platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

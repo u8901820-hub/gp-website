@@ -1,0 +1,342 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Role-based clinic staff member record controlling access to dashboard modules.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 180 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["SUPER_ADMIN", "ADMIN", "RECEPTIONIST", "THERAPIST"] },
+        "therapistId": { "type": "string", "maxLength": 128 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "displayName", "role", "active"]
+    },
+    "Service": {
+      "title": "Service",
+      "description": "Physiotherapy clinical service and full detail page content.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "maxLength": 140, "pattern": "^[a-z0-9-]+$" },
+        "title": { "type": "string", "maxLength": 140 },
+        "category": { "type": "string", "maxLength": 80 },
+        "shortDescription": { "type": "string", "maxLength": 400 },
+        "overview": { "type": "string", "maxLength": 3000 },
+        "symptoms": { "type": "array" },
+        "causes": { "type": "array" },
+        "whoNeeds": { "type": "string", "maxLength": 1500 },
+        "treatmentApproach": { "type": "string", "maxLength": 2500 },
+        "benefits": { "type": "array" },
+        "whatToExpect": { "type": "string", "maxLength": 2000 },
+        "sessionFrequency": { "type": "string", "maxLength": 400 },
+        "imageUrl": { "type": "string", "maxLength": 600 },
+        "active": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "order": { "type": "number" },
+        "seoTitle": { "type": "string", "maxLength": 180 },
+        "seoDescription": { "type": "string", "maxLength": 320 }
+      },
+      "required": ["slug", "title", "category", "shortDescription", "active"]
+    },
+    "Condition": {
+      "title": "Condition",
+      "description": "Medical condition treated at the clinic with rehabilitation details.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "maxLength": 140, "pattern": "^[a-z0-9-]+$" },
+        "title": { "type": "string", "maxLength": 140 },
+        "category": { "type": "string", "maxLength": 100 },
+        "overview": { "type": "string", "maxLength": 3000 },
+        "symptoms": { "type": "array" },
+        "causes": { "type": "array" },
+        "howPhysioHelps": { "type": "string", "maxLength": 2500 },
+        "treatmentApproaches": { "type": "array" },
+        "rehabilitationInfo": { "type": "string", "maxLength": 2500 },
+        "imageUrl": { "type": "string", "maxLength": 600 },
+        "active": { "type": "boolean" },
+        "order": { "type": "number" }
+      },
+      "required": ["slug", "title", "category", "overview", "active"]
+    },
+    "Therapist": {
+      "title": "Therapist",
+      "description": "Physiotherapist or clinician profile.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "maxLength": 140, "pattern": "^[a-z0-9-]+$" },
+        "name": { "type": "string", "maxLength": 120 },
+        "designation": { "type": "string", "maxLength": 120 },
+        "qualification": { "type": "string", "maxLength": 240 },
+        "experience": { "type": "string", "maxLength": 80 },
+        "specialization": { "type": "string", "maxLength": 200 },
+        "biography": { "type": "string", "maxLength": 3000 },
+        "philosophy": { "type": "string", "maxLength": 1500 },
+        "languages": { "type": "array" },
+        "areasOfExpertise": { "type": "array" },
+        "consultationTimings": { "type": "string", "maxLength": 300 },
+        "imageUrl": { "type": "string", "maxLength": 600 },
+        "active": { "type": "boolean" },
+        "order": { "type": "number" }
+      },
+      "required": ["slug", "name", "designation", "qualification", "active"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Patient appointment booking record with PII restricted to clinic staff.",
+      "type": "object",
+      "properties": {
+        "appointmentCode": { "type": "string", "maxLength": 40 },
+        "patientName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 180 },
+        "age": { "type": "number" },
+        "gender": { "type": "string", "maxLength": 30 },
+        "patientType": { "type": "string", "enum": ["New Patient", "Existing Patient"] },
+        "serviceId": { "type": "string", "maxLength": 128 },
+        "serviceName": { "type": "string", "maxLength": 160 },
+        "therapistId": { "type": "string", "maxLength": 128 },
+        "therapistName": { "type": "string", "maxLength": 140 },
+        "reason": { "type": "string", "maxLength": 800 },
+        "date": { "type": "string", "maxLength": 20 },
+        "time": { "type": "string", "maxLength": 20 },
+        "slotKey": { "type": "string", "maxLength": 128 },
+        "message": { "type": "string", "maxLength": 1500 },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "consent": { "type": "boolean" },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "Confirmed", "Rescheduled", "Completed", "Cancelled", "No Show"]
+        },
+        "visitType": { "type": "string", "enum": ["Clinic Visit", "Home Visit"] },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "appointmentCode",
+        "patientName",
+        "phone",
+        "email",
+        "serviceId",
+        "serviceName",
+        "therapistId",
+        "therapistName",
+        "date",
+        "time",
+        "slotKey",
+        "status",
+        "consent"
+      ]
+    },
+    "AppointmentSlotLock": {
+      "title": "AppointmentSlotLock",
+      "description": "Non-PII lock document preventing double booking of therapist date/time slots.",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "maxLength": 20 },
+        "time": { "type": "string", "maxLength": 20 },
+        "therapistId": { "type": "string", "maxLength": 128 },
+        "appointmentId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["Held", "Booked", "Blocked"] }
+      },
+      "required": ["date", "time", "therapistId", "status"]
+    },
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "Contact form enquiry submitted by visitors, restricted to clinic staff.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 180 },
+        "subject": { "type": "string", "maxLength": 200 },
+        "message": { "type": "string", "maxLength": 3000 },
+        "status": { "type": "string", "enum": ["New", "Contacted", "Converted", "Archived"] },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "isDemo": { "type": "boolean" }
+      },
+      "required": ["name", "phone", "email", "subject", "message", "status"]
+    },
+    "BlogPost": {
+      "title": "BlogPost",
+      "description": "Physiotherapy blog article with full SEO and publishing controls.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "maxLength": 160, "pattern": "^[a-z0-9-]+$" },
+        "title": { "type": "string", "maxLength": 200 },
+        "shortDescription": { "type": "string", "maxLength": 500 },
+        "content": { "type": "string", "maxLength": 30000 },
+        "featuredImage": { "type": "string", "maxLength": 600 },
+        "author": { "type": "string", "maxLength": 120 },
+        "authorRole": { "type": "string", "maxLength": 140 },
+        "category": { "type": "string", "maxLength": 80 },
+        "tags": { "type": "array" },
+        "seoTitle": { "type": "string", "maxLength": 180 },
+        "seoDescription": { "type": "string", "maxLength": 320 },
+        "focusKeyword": { "type": "string", "maxLength": 120 },
+        "canonicalUrl": { "type": "string", "maxLength": 300 },
+        "publishDate": { "type": "string", "maxLength": 40 },
+        "readingTime": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["Draft", "Published"] },
+        "featured": { "type": "boolean" }
+      },
+      "required": ["slug", "title", "shortDescription", "content", "category", "author", "status"]
+    },
+    "BlogCategory": {
+      "title": "BlogCategory",
+      "description": "Blog category taxonomy.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "maxLength": 100 },
+        "name": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 400 }
+      },
+      "required": ["slug", "name"]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Patient testimonial approved by clinic admin.",
+      "type": "object",
+      "properties": {
+        "patientName": { "type": "string", "maxLength": 120 },
+        "rating": { "type": "number" },
+        "content": { "type": "string", "maxLength": 1500 },
+        "service": { "type": "string", "maxLength": 140 },
+        "photoUrl": { "type": "string", "maxLength": 600 },
+        "approved": { "type": "boolean" },
+        "published": { "type": "boolean" }
+      },
+      "required": ["patientName", "rating", "content", "approved", "published"]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "Clinic photo or video gallery entry.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 140 },
+        "category": { "type": "string", "maxLength": 80 },
+        "mediaType": { "type": "string", "enum": ["image", "video"] },
+        "mediaUrl": { "type": "string", "maxLength": 600 },
+        "order": { "type": "number" },
+        "published": { "type": "boolean" }
+      },
+      "required": ["title", "category", "mediaType", "mediaUrl", "published"]
+    },
+    "FaqItem": {
+      "title": "FaqItem",
+      "description": "Frequently asked question entry.",
+      "type": "object",
+      "properties": {
+        "question": { "type": "string", "maxLength": 400 },
+        "answer": { "type": "string", "maxLength": 3000 },
+        "category": { "type": "string", "maxLength": 80 },
+        "order": { "type": "number" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["question", "answer", "category", "active"]
+    },
+    "Package": {
+      "title": "Package",
+      "description": "Admin-managed physiotherapy consultation and rehabilitation package.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "price": { "type": "number" },
+        "currency": { "type": "string", "maxLength": 10 },
+        "sessions": { "type": "string", "maxLength": 60 },
+        "validity": { "type": "string", "maxLength": 80 },
+        "features": { "type": "array" },
+        "active": { "type": "boolean" },
+        "order": { "type": "number" }
+      },
+      "required": ["name", "description", "price", "currency", "sessions", "active"]
+    },
+    "HomeVisitArea": {
+      "title": "HomeVisitArea",
+      "description": "Serviceable neighborhood or zone for home physiotherapy visits.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 120 },
+        "city": { "type": "string", "maxLength": 100 },
+        "travelNote": { "type": "string", "maxLength": 300 },
+        "active": { "type": "boolean" }
+      },
+      "required": ["name", "city", "active"]
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Centralized media library asset record.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 140 },
+        "url": { "type": "string", "maxLength": 600 },
+        "type": { "type": "string", "enum": ["image", "video"] },
+        "folder": { "type": "string", "maxLength": 80 }
+      },
+      "required": ["title", "url", "type"]
+    },
+    "WebsiteContent": {
+      "title": "WebsiteContent",
+      "description": "CMS sections, legal pages, clinic settings, contact info, SEO, and booking rules.",
+      "type": "object",
+      "properties": {
+        "sectionKey": { "type": "string", "maxLength": 80 },
+        "data": { "type": "object" }
+      },
+      "required": ["sectionKey", "data"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Clinic admin notification for appointments and enquiries.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 180 },
+        "message": { "type": "string", "maxLength": 600 },
+        "channel": { "type": "string", "enum": ["In-App", "Email", "SMS", "WhatsApp"] },
+        "type": { "type": "string", "maxLength": 60 },
+        "read": { "type": "boolean" },
+        "relatedId": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["title", "message", "type", "read"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable admin audit log entry.",
+      "type": "object",
+      "properties": {
+        "userEmail": { "type": "string", "maxLength": 180 },
+        "userName": { "type": "string", "maxLength": 120 },
+        "action": { "type": "string", "maxLength": 120 },
+        "module": { "type": "string", "maxLength": 80 },
+        "recordId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 400 }
+      },
+      "required": ["userEmail", "action", "module", "summary"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": { "schema": "AdminUser", "description": "Staff role assignments and permissions." },
+    "/services/{serviceId}": { "schema": "Service", "description": "Published physiotherapy services." },
+    "/conditions/{conditionId}": { "schema": "Condition", "description": "Conditions treated directory." },
+    "/therapists/{therapistId}": { "schema": "Therapist", "description": "Clinic therapists and doctors." },
+    "/appointments/{appointmentId}": { "schema": "Appointment", "description": "Patient bookings (PII protected)." },
+    "/appointment_slots/{slotKey}": { "schema": "AppointmentSlotLock", "description": "Non-PII slot lock documents." },
+    "/enquiries/{enquiryId}": { "schema": "Enquiry", "description": "Contact form enquiries (PII protected)." },
+    "/blogs/{blogId}": { "schema": "BlogPost", "description": "Blog articles and drafts." },
+    "/blog_categories/{categoryId}": { "schema": "BlogCategory", "description": "Blog category list." },
+    "/testimonials/{testimonialId}": { "schema": "Testimonial", "description": "Patient testimonials." },
+    "/gallery/{itemId}": { "schema": "GalleryItem", "description": "Clinic photo and video gallery." },
+    "/faqs/{faqId}": { "schema": "FaqItem", "description": "FAQ items." },
+    "/packages/{packageId}": { "schema": "Package", "description": "Consultation and rehab packages." },
+    "/home_visit_areas/{areaId}": { "schema": "HomeVisitArea", "description": "Home physiotherapy coverage zones." },
+    "/media/{mediaId}": { "schema": "MediaAsset", "description": "Media library assets." },
+    "/website_content/{docId}": { "schema": "WebsiteContent", "description": "CMS sections, legal copy, and settings." },
+    "/notifications/{notifId}": { "schema": "Notification", "description": "Admin alerts for bookings and enquiries." },
+    "/audit_logs/{logId}": { "schema": "AuditLog", "description": "Immutable admin action audit trail." }
+  }
+}

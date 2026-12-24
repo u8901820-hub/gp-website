@@ -1,0 +1,1610 @@
+# MASTER PROMPT
+# END-TO-END PHYSIOTHERAPY WEBSITE + APPOINTMENT + ADMIN MANAGEMENT SYSTEM
+
+Build a complete, production-ready, responsive **Physiotherapy Clinic Website and Management Application** with a professional healthcare design.
+
+The application must include:
+
+1. Public physiotherapy website
+2. Patient appointment booking system
+3. Contact/enquiry management
+4. Blog management
+5. Services management
+6. Testimonials management
+7. Doctors/therapists management
+8. Gallery management
+9. Admin authentication
+10. Admin dashboard
+11. Complete CRUD operations
+12. Database persistence
+13. Responsive design
+14. Secure role-based admin access
+15. Data synchronized across all devices
+16. SEO-friendly pages
+17. Mobile, tablet and desktop support
+
+IMPORTANT:
+
+This must NOT be a static frontend/demo.
+
+All important data must be stored in a real persistent database so that when the administrator adds, edits, or deletes content from one device, the changes are available on other devices after login.
+
+Do not use localStorage as the primary database.
+
+Use a proper backend/database architecture.
+
+--------------------------------------------------
+# 1. BRAND / WEBSITE
+--------------------------------------------------
+
+Create a premium, trustworthy physiotherapy healthcare brand.
+
+Design style:
+
+- Modern
+- Clean
+- Professional
+- Healthcare focused
+- Friendly
+- Accessible
+- Minimal
+- Premium
+- Mobile-first
+
+Suggested visual style:
+
+- White background
+- Soft blue
+- Teal
+- Medical green accents
+- Dark navy text
+- Subtle gradients
+- Rounded cards
+- Professional medical photography
+- Clean icons
+- Smooth but subtle animations
+
+Do NOT make the website look like a generic hospital template.
+
+It should specifically communicate:
+
+Physiotherapy
+Rehabilitation
+Pain Management
+Sports Recovery
+Mobility
+Strength
+Wellness
+Personalized Treatment
+
+--------------------------------------------------
+# 2. PUBLIC WEBSITE PAGES
+--------------------------------------------------
+
+Create the following pages.
+
+## HOME
+
+Sections:
+
+1. Header / Navbar
+2. Hero section
+3. Primary CTA:
+   "Book an Appointment"
+4. Secondary CTA:
+   "Explore Our Services"
+5. Introduction to clinic
+6. Why Choose Us
+7. Physiotherapy services
+8. Conditions we treat
+9. Meet our therapists
+10. Treatment approach
+11. Before/after or recovery journey section
+12. Testimonials
+13. Statistics
+14. Blog/articles
+15. FAQ
+16. Appointment CTA
+17. Contact information
+18. Google Maps/location section
+19. Footer
+
+Hero should include:
+
+Headline such as:
+
+"Move Better. Feel Better. Live Better."
+
+Supporting text explaining personalized physiotherapy care.
+
+CTA:
+
+"Book an Appointment"
+
+Secondary CTA:
+
+"View Services"
+
+--------------------------------------------------
+# 3. ABOUT US
+--------------------------------------------------
+
+Create:
+
+/about
+
+Sections:
+
+- Clinic introduction
+- Our mission
+- Our vision
+- Our values
+- Why physiotherapy matters
+- Our treatment philosophy
+- Clinic facilities
+- Professional team
+- Certifications/qualifications
+- Patient-focused approach
+- CTA
+
+Admin must be able to edit this content.
+
+--------------------------------------------------
+# 4. SERVICES
+--------------------------------------------------
+
+Create:
+
+/services
+
+Display service cards.
+
+Example services:
+
+- Orthopedic Physiotherapy
+- Sports Physiotherapy
+- Neurological Physiotherapy
+- Pediatric Physiotherapy
+- Geriatric Physiotherapy
+- Post-Surgical Rehabilitation
+- Back Pain Treatment
+- Neck Pain Treatment
+- Shoulder Rehabilitation
+- Knee Rehabilitation
+- Arthritis Management
+- Stroke Rehabilitation
+- Balance & Mobility Training
+- Posture Correction
+- Dry Needling
+- Manual Therapy
+- Exercise Therapy
+- Pain Management
+
+Each service must have its own detailed page.
+
+Example:
+
+/services/orthopedic-physiotherapy
+
+Each service detail page should include:
+
+- Service title
+- Hero image
+- Overview
+- What is the condition?
+- Symptoms
+- Causes
+- Who needs this treatment?
+- Treatment approach
+- Benefits
+- What to expect
+- Number/frequency of sessions
+- FAQs
+- Related services
+- Book Appointment CTA
+
+Do not make unsupported medical claims.
+
+All medical content should be editable from the admin panel.
+
+--------------------------------------------------
+# 5. CONDITIONS WE TREAT
+--------------------------------------------------
+
+Create:
+
+/conditions
+
+Categories:
+
+Pain-related conditions
+Sports injuries
+Orthopedic conditions
+Neurological conditions
+Post-operative conditions
+Age-related mobility conditions
+Posture-related conditions
+
+Each condition gets a detailed page.
+
+Example:
+
+/conditions/back-pain
+
+Include:
+
+- Overview
+- Common symptoms
+- Possible causes
+- How physiotherapy can help
+- Treatment approaches
+- Exercises/rehabilitation information
+- FAQs
+- Appointment CTA
+
+Include an appropriate healthcare disclaimer.
+
+--------------------------------------------------
+# 6. OUR TEAM
+--------------------------------------------------
+
+Create:
+
+/team
+
+Show therapists/doctors.
+
+Each profile:
+
+- Photo
+- Name
+- Designation
+- Qualification
+- Experience
+- Specialization
+- Biography
+- Languages
+- Areas of expertise
+- Available consultation timings
+- Book appointment
+
+Admin should be able to:
+
+CREATE
+EDIT
+DELETE
+ACTIVATE/DEACTIVATE
+
+team members.
+
+--------------------------------------------------
+# 7. INDIVIDUAL THERAPIST PAGE
+--------------------------------------------------
+
+Create:
+
+/team/[slug]
+
+Display:
+
+- Therapist profile
+- Qualifications
+- Experience
+- Specializations
+- About
+- Treatment philosophy
+- Services offered
+- Availability
+- Appointment button
+
+--------------------------------------------------
+# 8. APPOINTMENT BOOKING SYSTEM
+--------------------------------------------------
+
+This is one of the most important modules.
+
+Create:
+
+/book-appointment
+
+Patient booking form:
+
+- Full Name
+- Phone Number
+- Email
+- Age
+- Gender
+- Preferred Therapist
+- Service
+- Condition/Reason for Visit
+- Preferred Date
+- Preferred Time
+- New Patient / Existing Patient
+- Message
+- Consent checkbox
+
+After submission:
+
+Generate appointment record in database.
+
+Appointment status:
+
+- Pending
+- Confirmed
+- Rescheduled
+- Completed
+- Cancelled
+- No Show
+
+Generate unique appointment ID.
+
+Example:
+
+PHY-2026-00001
+
+Show confirmation page.
+
+--------------------------------------------------
+# 9. APPOINTMENT AVAILABILITY
+--------------------------------------------------
+
+Admin must be able to configure:
+
+- Working days
+- Working hours
+- Break time
+- Therapist availability
+- Holidays
+- Blocked dates
+- Appointment duration
+- Maximum appointments per slot
+
+Prevent double booking.
+
+If a time slot is already booked, automatically make it unavailable.
+
+Show available slots dynamically.
+
+--------------------------------------------------
+# 10. CONTACT US
+--------------------------------------------------
+
+Create:
+
+/contact
+
+Include:
+
+- Clinic address
+- Phone
+- Email
+- WhatsApp
+- Working hours
+- Google Maps
+- Contact form
+
+Contact form:
+
+- Name
+- Phone
+- Email
+- Subject
+- Message
+
+Store every enquiry in the database.
+
+Admin can:
+
+- View
+- Search
+- Filter
+- Mark as New
+- Mark as Contacted
+- Mark as Converted
+- Archive
+- Delete
+
+--------------------------------------------------
+# 11. BLOG SYSTEM
+--------------------------------------------------
+
+Create:
+
+/blog
+
+Blog listing:
+
+- Featured blog
+- Latest blogs
+- Categories
+- Search
+- Pagination
+
+Blog categories:
+
+- Physiotherapy
+- Pain Management
+- Sports Injury
+- Rehabilitation
+- Exercise
+- Posture
+- Wellness
+- Patient Education
+
+Individual page:
+
+/blog/[slug]
+
+Include:
+
+- Featured image
+- Title
+- Author
+- Published date
+- Reading time
+- Content
+- Related articles
+- CTA
+- Book appointment
+
+--------------------------------------------------
+# 12. BLOG ADMIN CMS
+--------------------------------------------------
+
+Admin must have a complete blog CMS.
+
+Create/Edit blog fields:
+
+- Title
+- Slug
+- Short description
+- Content
+- Featured image
+- Author
+- Category
+- Tags
+- SEO title
+- SEO description
+- Focus keyword
+- Canonical URL
+- Publish date
+- Draft/Published
+- Featured article
+- Author information
+
+Rich text editor must support:
+
+- Headings
+- Bold
+- Italic
+- Lists
+- Links
+- Images
+- Tables
+- Quotes
+
+--------------------------------------------------
+# 13. TESTIMONIALS
+--------------------------------------------------
+
+Create:
+
+/testimonials
+
+Display:
+
+- Patient name
+- Rating
+- Testimonial
+- Photo optionally
+- Treatment/service
+
+Admin CRUD:
+
+- Add
+- Edit
+- Delete
+- Approve
+- Publish/unpublish
+
+Do not fabricate patient testimonials.
+
+--------------------------------------------------
+# 14. GALLERY
+--------------------------------------------------
+
+Create:
+
+/gallery
+
+Categories:
+
+- Clinic
+- Equipment
+- Therapy
+- Exercises
+- Team
+- Facilities
+
+Admin can upload:
+
+- Images
+- Videos
+
+Admin can:
+
+- Add
+- Edit title
+- Categorize
+- Reorder
+- Delete
+- Publish/unpublish
+
+Optimize images automatically.
+
+--------------------------------------------------
+# 15. FAQ
+--------------------------------------------------
+
+Create:
+
+/faq
+
+Admin-managed FAQ system.
+
+Fields:
+
+- Question
+- Answer
+- Category
+- Display order
+- Active/inactive
+
+Use accordion interface.
+
+--------------------------------------------------
+# 16. PRICING / PACKAGES
+--------------------------------------------------
+
+If required, create:
+
+/packages
+
+Examples:
+
+- Initial Consultation
+- Physiotherapy Session
+- Sports Rehabilitation Package
+- Post-Surgery Rehabilitation Package
+- Home Physiotherapy
+
+Do NOT hard-code prices.
+
+Admin must control:
+
+- Package name
+- Description
+- Price
+- Sessions
+- Validity
+- Features
+- Active/inactive
+
+--------------------------------------------------
+# 17. HOME PHYSIOTHERAPY
+--------------------------------------------------
+
+Create a dedicated page:
+
+/home-physiotherapy
+
+Include:
+
+- Home visit service
+- Who can benefit
+- Treatment process
+- Areas served
+- Therapist information
+- Booking CTA
+
+Admin must be able to manage service areas.
+
+--------------------------------------------------
+# 18. PRIVACY / LEGAL PAGES
+--------------------------------------------------
+
+Create:
+
+/privacy-policy
+/terms-and-conditions
+/medical-disclaimer
+/cancellation-policy
+
+All content editable through admin.
+
+--------------------------------------------------
+# 19. ADMIN LOGIN
+--------------------------------------------------
+
+Create:
+
+/admin/login
+
+Login fields:
+
+- Email
+- Password
+
+Features:
+
+- Secure authentication
+- Password hashing
+- Session management
+- Logout
+- Forgot password
+- Reset password
+
+Do NOT expose admin routes publicly.
+
+--------------------------------------------------
+# 20. ADMIN DASHBOARD
+--------------------------------------------------
+
+Create:
+
+/admin/dashboard
+
+Dashboard should show:
+
+Total Appointments
+Today's Appointments
+Pending Appointments
+Confirmed Appointments
+Completed Appointments
+Cancelled Appointments
+Total Enquiries
+New Enquiries
+Total Blog Posts
+Published Posts
+Total Services
+Total Therapists
+Total Testimonials
+
+Include charts:
+
+- Appointments by day
+- Appointments by month
+- Service popularity
+- Appointment status
+- Enquiries
+- Website activity
+
+Use real database data.
+
+Do NOT use fake hard-coded dashboard numbers.
+
+--------------------------------------------------
+# 21. ADMIN SIDEBAR
+--------------------------------------------------
+
+Create sidebar:
+
+Dashboard
+
+Appointments
+Calendar
+
+Patients / Enquiries
+
+Services
+Conditions
+
+Therapists
+
+Blog
+Blog Categories
+
+Testimonials
+
+Gallery
+
+FAQ
+
+Packages
+
+Home Physiotherapy
+
+Website Content
+
+Media Library
+
+SEO Settings
+
+Contact Information
+
+Users & Roles
+
+Settings
+
+Logout
+
+--------------------------------------------------
+# 22. APPOINTMENT MANAGEMENT
+--------------------------------------------------
+
+Admin page:
+
+/admin/appointments
+
+Table columns:
+
+- Appointment ID
+- Patient
+- Phone
+- Service
+- Therapist
+- Date
+- Time
+- Status
+- Created date
+- Actions
+
+Actions:
+
+View
+Edit
+Confirm
+Reschedule
+Cancel
+Complete
+Delete
+
+Filters:
+
+- Date
+- Therapist
+- Service
+- Status
+
+Search:
+
+- Patient name
+- Phone
+- Appointment ID
+
+--------------------------------------------------
+# 23. CALENDAR
+--------------------------------------------------
+
+Create admin calendar.
+
+Views:
+
+- Day
+- Week
+- Month
+
+Show appointments.
+
+Use different visual indicators for:
+
+Pending
+Confirmed
+Completed
+Cancelled
+
+Click appointment to open details.
+
+--------------------------------------------------
+# 24. PATIENT / ENQUIRY MANAGEMENT
+--------------------------------------------------
+
+Store patient/contact information securely.
+
+Admin should be able to:
+
+- Search
+- View
+- Filter
+- Add notes
+- View appointment history
+- View enquiry history
+
+Avoid storing unnecessary sensitive medical information.
+
+Only collect information genuinely required for clinic operations.
+
+--------------------------------------------------
+# 25. WEBSITE CONTENT MANAGEMENT
+--------------------------------------------------
+
+Admin should NOT need developer access to change normal website content.
+
+Create CMS sections for:
+
+- Homepage
+- About
+- Contact
+- Why Choose Us
+- Mission
+- Vision
+- CTA sections
+- Footer
+- Social media
+- Contact information
+
+Admin can edit content from dashboard.
+
+--------------------------------------------------
+# 26. MEDIA LIBRARY
+--------------------------------------------------
+
+Create centralized media library.
+
+Features:
+
+- Upload image
+- Upload video
+- Preview
+- Search
+- Delete
+- Copy media URL
+- Assign image to page/blog/service/team member
+
+Use optimized image storage.
+
+--------------------------------------------------
+# 27. USER ROLES
+--------------------------------------------------
+
+Implement role-based access.
+
+Roles:
+
+SUPER ADMIN
+ADMIN
+RECEPTIONIST
+THERAPIST
+
+Super Admin:
+
+Full access.
+
+Admin:
+
+Website/content/appointments access.
+
+Receptionist:
+
+Appointments and enquiries.
+
+Therapist:
+
+Only assigned appointments and relevant patient information.
+
+Never allow unauthorized users to access restricted data.
+
+--------------------------------------------------
+# 28. DATABASE
+--------------------------------------------------
+
+Use a real cloud database.
+
+Suggested architecture:
+
+Frontend:
+React / Next.js
+
+Backend:
+Node.js / Next.js API
+
+Database:
+PostgreSQL / Supabase
+
+Authentication:
+Supabase Auth or secure equivalent
+
+Storage:
+Supabase Storage or equivalent
+
+Do not use localStorage as the primary data source.
+
+Create proper relational tables.
+
+Suggested tables:
+
+users
+roles
+therapists
+services
+conditions
+appointments
+appointment_slots
+patients
+enquiries
+blogs
+blog_categories
+testimonials
+gallery
+faqs
+packages
+home_visits
+media
+website_content
+seo_settings
+notifications
+settings
+audit_logs
+
+--------------------------------------------------
+# 29. DATA SYNCHRONIZATION
+--------------------------------------------------
+
+CRITICAL REQUIREMENT:
+
+Data must be persistent and accessible across devices.
+
+Example:
+
+Admin logs in from Laptop.
+
+Admin creates:
+
+"Sports Physiotherapy"
+
+The service must immediately be stored in the cloud database.
+
+Then the admin opens the dashboard from:
+
+Laptop
+Desktop
+Tablet
+Mobile
+
+After login, the same service must be visible.
+
+The same applies to:
+
+Appointments
+Blogs
+Services
+Therapists
+Testimonials
+Gallery
+FAQs
+Contact enquiries
+Website content
+Settings
+
+Never depend on browser localStorage for important application data.
+
+--------------------------------------------------
+# 30. NOTIFICATIONS
+--------------------------------------------------
+
+Implement notification architecture.
+
+When appointment is submitted:
+
+Create notification for admin.
+
+When appointment is confirmed:
+
+Create notification for patient.
+
+When appointment is cancelled:
+
+Create notification.
+
+Support architecture for:
+
+Email
+SMS
+WhatsApp
+
+Keep provider credentials in environment variables.
+
+Do not expose API keys in frontend code.
+
+--------------------------------------------------
+# 31. SEO
+--------------------------------------------------
+
+Every public page must support:
+
+- SEO title
+- Meta description
+- Canonical URL
+- Open Graph image
+- Structured data
+- Sitemap
+- Robots.txt
+- Clean URLs
+- Breadcrumbs
+
+Use appropriate schema where applicable:
+
+LocalBusiness
+MedicalBusiness / appropriate healthcare schema
+Physician where appropriate
+Article
+FAQPage
+BreadcrumbList
+
+Do not generate misleading medical structured data.
+
+--------------------------------------------------
+# 32. BLOG SEO
+--------------------------------------------------
+
+Every blog should support:
+
+SEO title
+Meta description
+Slug
+Featured image
+Author
+Publish date
+Article schema
+Open Graph
+Twitter/X metadata
+Canonical URL
+
+--------------------------------------------------
+# 33. SECURITY
+--------------------------------------------------
+
+Implement:
+
+- Secure authentication
+- Password hashing
+- Authorization
+- Protected admin routes
+- Input validation
+- Server-side validation
+- Rate limiting where appropriate
+- Secure file uploads
+- Database security rules
+- Environment variables
+- Audit logs
+- HTTPS-ready architecture
+
+Never expose:
+
+Database credentials
+API keys
+Authentication secrets
+Private storage keys
+
+in frontend code.
+
+--------------------------------------------------
+# 34. RESPONSIVE DESIGN
+--------------------------------------------------
+
+The entire application must work on:
+
+Desktop
+Laptop
+Tablet
+Android
+iPhone
+
+Test at:
+
+320px
+375px
+390px
+414px
+768px
+1024px
+1280px
+1440px
+1920px
+
+Admin dashboard must also be responsive.
+
+Mobile admin dashboard should provide:
+
+- Collapsible sidebar
+- Responsive tables
+- Mobile appointment management
+- Mobile blog management
+- Mobile enquiry management
+
+--------------------------------------------------
+# 35. ACCESSIBILITY
+--------------------------------------------------
+
+Implement:
+
+- Proper semantic HTML
+- Keyboard navigation
+- Accessible forms
+- Labels
+- Alt text
+- Good color contrast
+- Focus states
+- Accessible buttons
+- Screen-reader-friendly navigation
+
+--------------------------------------------------
+# 36. SEARCH
+--------------------------------------------------
+
+Public search:
+
+Search:
+
+- Services
+- Conditions
+- Blogs
+- FAQs
+
+Admin search:
+
+- Patients
+- Appointments
+- Blogs
+- Services
+- Enquiries
+- Therapists
+
+--------------------------------------------------
+# 37. ADMIN SETTINGS
+--------------------------------------------------
+
+Create:
+
+/admin/settings
+
+Sections:
+
+Clinic Information
+Contact Information
+Working Hours
+Appointment Settings
+Email Settings
+Social Media
+SEO
+Notifications
+Security
+User Management
+
+Clinic information:
+
+- Clinic name
+- Logo
+- Address
+- Phone
+- Email
+- WhatsApp
+- Google Maps URL
+- Working hours
+- Social media links
+
+--------------------------------------------------
+# 38. AUDIT LOG
+--------------------------------------------------
+
+Track important admin actions.
+
+Example:
+
+Admin created a blog.
+
+Admin updated service.
+
+Admin deleted testimonial.
+
+Admin confirmed appointment.
+
+Store:
+
+- User
+- Action
+- Module
+- Date/time
+- Relevant record
+
+--------------------------------------------------
+# 39. ERROR HANDLING
+--------------------------------------------------
+
+Never show raw technical errors to users.
+
+Create friendly messages:
+
+"Something went wrong. Please try again."
+
+"Your appointment could not be submitted."
+
+"Please select another available time."
+
+Show loading states.
+
+Show empty states.
+
+Show success notifications.
+
+--------------------------------------------------
+# 40. FORM VALIDATION
+--------------------------------------------------
+
+Validate:
+
+Name
+Email
+Phone
+Date
+Time
+Required fields
+
+Prevent:
+
+Duplicate submissions
+Invalid email
+Invalid phone
+Past appointment dates
+Double booking
+
+--------------------------------------------------
+# 41. APPOINTMENT WORKFLOW
+--------------------------------------------------
+
+Patient:
+
+Visit website
+↓
+Select Book Appointment
+↓
+Select Service
+↓
+Select Therapist
+↓
+Select Date
+↓
+View available slots
+↓
+Select Time
+↓
+Enter details
+↓
+Submit
+↓
+Appointment ID generated
+↓
+Admin notification
+↓
+Admin confirms
+↓
+Patient receives confirmation
+↓
+Appointment completed
+↓
+Admin marks completed
+
+--------------------------------------------------
+# 42. BLOG WORKFLOW
+--------------------------------------------------
+
+Admin:
+
+Login
+↓
+Dashboard
+↓
+Blog
+↓
+Create Blog
+↓
+Enter title/content
+↓
+Upload featured image
+↓
+SEO information
+↓
+Save Draft
+↓
+Preview
+↓
+Publish
+
+Published blog immediately appears on website.
+
+--------------------------------------------------
+# 43. ADMIN DASHBOARD UX
+--------------------------------------------------
+
+Make dashboard professional.
+
+Top:
+
+Welcome message
+
+Quick Actions:
+
++ Add Appointment
++ Add Blog
++ Add Service
++ Add Therapist
+
+Dashboard cards:
+
+Today's Appointments
+Pending
+Confirmed
+Completed
+Enquiries
+Published Blogs
+
+Below:
+
+Appointment calendar
+Appointment chart
+Recent enquiries
+Recent appointments
+Recent blogs
+
+--------------------------------------------------
+# 44. PUBLIC HEADER
+--------------------------------------------------
+
+Desktop navigation:
+
+Logo
+
+Home
+About
+Services
+Conditions
+Our Team
+Blog
+Contact
+
+Right:
+
+Book Appointment
+
+Mobile:
+
+Hamburger menu
+
+Keep "Book Appointment" highly visible.
+
+--------------------------------------------------
+# 45. FOOTER
+--------------------------------------------------
+
+Footer sections:
+
+Clinic information
+Quick Links
+Services
+Resources
+Contact
+Working Hours
+Social Media
+
+Bottom:
+
+Privacy Policy
+Terms
+Medical Disclaimer
+Cancellation Policy
+
+Copyright.
+
+--------------------------------------------------
+# 46. DATABASE RELATIONSHIPS
+--------------------------------------------------
+
+Create proper relationships.
+
+Therapist → Appointments
+
+Service → Appointments
+
+Patient → Appointments
+
+Blog → Blog Category
+
+Blog → Author
+
+Gallery → Category
+
+FAQ → Category
+
+Do not duplicate unnecessary data.
+
+--------------------------------------------------
+# 47. PERFORMANCE
+--------------------------------------------------
+
+Optimize:
+
+Images
+Lazy loading
+Code splitting
+Caching
+API requests
+Database queries
+
+Target:
+
+Fast initial page load
+Mobile performance
+Good Core Web Vitals
+
+--------------------------------------------------
+# 48. ADMIN CONTENT PREVIEW
+--------------------------------------------------
+
+Whenever admin edits:
+
+Blog
+Service
+Condition
+Homepage section
+FAQ
+Team member
+
+Provide:
+
+Save Draft
+Preview
+Publish
+
+Do not immediately destroy existing published content when editing drafts.
+
+--------------------------------------------------
+# 49. DEMO DATA
+--------------------------------------------------
+
+During development, use clearly marked demo data only.
+
+Before production:
+
+Provide a way to remove all demo records.
+
+Do not mix fake appointments with real appointments.
+
+--------------------------------------------------
+# 50. FINAL QA
+--------------------------------------------------
+
+Before considering the application complete, test:
+
+Registration/login
+Admin login
+Logout
+Forgot password
+Role permissions
+Appointment booking
+Double booking prevention
+Appointment confirmation
+Appointment cancellation
+Appointment rescheduling
+Contact form
+Blog creation
+Blog editing
+Blog publishing
+Blog deletion
+Service CRUD
+Condition CRUD
+Therapist CRUD
+Testimonials CRUD
+Gallery CRUD
+FAQ CRUD
+CMS editing
+Media uploads
+SEO fields
+Search
+Filters
+Pagination
+Database persistence
+Cross-device synchronization
+Mobile responsiveness
+Tablet responsiveness
+Desktop responsiveness
+Security
+Error handling
+Form validation
+
+--------------------------------------------------
+# 51. IMPORTANT IMPLEMENTATION RULES
+--------------------------------------------------
+
+DO NOT:
+
+- Build only a frontend
+- Use fake APIs
+- Use static JSON as database
+- Use localStorage as primary persistence
+- Hard-code appointments
+- Hard-code dashboard statistics
+- Hard-code services
+- Hard-code blogs
+- Create fake authentication
+- Create fake booking confirmation
+- Expose database credentials
+- Put secrets in frontend
+- Remove existing data during updates
+- Use placeholder functionality and call it complete
+
+EVERY important feature must be connected to the real backend/database.
+
+--------------------------------------------------
+# 52. FINAL DELIVERABLE
+--------------------------------------------------
+
+Deliver a complete working application containing:
+
+PUBLIC WEBSITE
+
+Home
+About
+Services
+Service Details
+Conditions
+Condition Details
+Team
+Therapist Details
+Testimonials
+Gallery
+Blog
+Blog Details
+FAQ
+Home Physiotherapy
+Packages
+Contact
+Book Appointment
+Privacy Policy
+Terms
+Medical Disclaimer
+Cancellation Policy
+
+ADMIN
+
+Login
+Forgot Password
+Dashboard
+Appointments
+Calendar
+Patients
+Enquiries
+Services
+Conditions
+Therapists
+Blogs
+Blog Categories
+Testimonials
+Gallery
+FAQs
+Packages
+Home Physiotherapy
+Website Content
+Media Library
+SEO
+Users & Roles
+Settings
+Audit Logs
+Logout
+
+The final application must be:
+
+Professional
+Secure
+Responsive
+Database-driven
+SEO-friendly
+Scalable
+Easy to manage
+Cross-device synchronized
+Production-ready
+
+The admin must be able to manage the complete website without editing source code.
+
+When a change is made in the admin panel, it must reflect on the public website and remain available across all authenticated devices.
+
+Build the application end-to-end rather than providing only UI mockups.

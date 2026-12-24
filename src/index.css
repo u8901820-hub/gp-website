@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy-950: #001433;
+  --color-navy-900: #001d4a;
+  --color-navy-800: #00285e;
+  --color-navy-700: #0a3c7d;
+  --color-navy-600: #00529b;
+  --color-navy-100: #e7eef7;
+  --color-navy-50: #f4f7fb;
+
+  --color-orange-700: #c84b00;
+  --color-orange-600: #ea5800;
+  --color-orange-500: #ff6b00;
+  --color-orange-400: #ff8528;
+  --color-orange-100: #ffe8d6;
+  --color-orange-50: #fff4ec;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: #001d4a;
+    background-color: #ffffff;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #ff6b00;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Editorial rich content rendered cleanly inside blog/service/condition detail views */
+.clinical-prose h2 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #00285e;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.clinical-prose h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #00285e;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.clinical-prose p {
+  line-height: 1.75;
+  color: #334155;
+  margin-bottom: 1rem;
+}
+
+.clinical-prose ul,
+.clinical-prose ol {
+  margin-left: 1.25rem;
+  margin-bottom: 1rem;
+  color: #334155;
+}
+
+.clinical-prose ul {
+  list-style-type: disc;
+}
+
+.clinical-prose ol {
+  list-style-type: decimal;
+}
+
+.clinical-prose li {
+  margin-bottom: 0.45rem;
+  line-height: 1.65;
+}
+
+.clinical-prose blockquote {
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+  background-color: #f4f7fb;
+  border-radius: 0.75rem;
+  color: #00285e;
+  font-style: italic;
+}
+
+.clinical-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.925rem;
+}
+
+.clinical-prose th,
+.clinical-prose td {
+  border: 1px solid #e2e8f0;
+  padding: 0.65rem 0.9rem;
+  text-align: left;
+}
+
+.clinical-prose th {
+  background-color: #f4f7fb;
+  color: #00285e;
+  font-weight: 600;
+}
+
+.clinical-prose a {
+  color: #ea5800;
+  text-decoration: underline;
+}
+
+.clinical-prose img {
+  border-radius: 0.75rem;
+  margin: 1.5rem 0;
+  max-width: 100%;
+  height: auto;
+}

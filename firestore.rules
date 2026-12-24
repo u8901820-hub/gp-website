@@ -1,0 +1,384 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core identity & validation primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedEmail() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedEmail() && request.auth.token.email == 'u8901820@gmail.com';
+    }
+
+    function isStaff() {
+      return isBootstrappedAdmin() || (
+        isVerifiedEmail() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.active == true
+      );
+    }
+
+    function isSuperAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerifiedEmail() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.active == true &&
+        get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role == 'SUPER_ADMIN'
+      );
+    }
+
+    function isContentAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerifiedEmail() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.active == true &&
+        get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role in ['SUPER_ADMIN', 'ADMIN']
+      );
+    }
+
+    function isBookingStaff() {
+      return isBootstrappedAdmin() || (
+        isVerifiedEmail() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.active == true &&
+        get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role in ['SUPER_ADMIN', 'ADMIN', 'RECEPTIONIST']
+      );
+    }
+
+    function isValidShortText(v, maxLen) {
+      return v is string && v.size() >= 1 && v.size() <= maxLen;
+    }
+
+    function isValidOptionalText(v, maxLen) {
+      return v is string && v.size() <= maxLen;
+    }
+
+    function isValidEmail(v) {
+      return v is string && v.size() >= 5 && v.size() <= 180 && v.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$');
+    }
+
+    function isValidPhone(v) {
+      return v is string && v.size() >= 6 && v.size() <= 30;
+    }
+
+    function isValidStringList(arr, maxLen) {
+      return arr is list && arr.size() <= maxLen && (arr.size() == 0 || arr[0] is string);
+    }
+
+    // Entity validators
+    function isValidAppointmentCreate(data) {
+      return data.keys().hasAll([
+        'appointmentCode', 'patientName', 'phone', 'email',
+        'serviceId', 'serviceName', 'therapistId', 'therapistName',
+        'date', 'time', 'slotKey', 'status', 'consent', 'patientType', 'visitType'
+      ]) &&
+      data.keys().hasOnly([
+        'appointmentCode', 'patientName', 'phone', 'email', 'age', 'gender',
+        'patientType', 'serviceId', 'serviceName', 'therapistId', 'therapistName',
+        'reason', 'date', 'time', 'slotKey', 'message', 'notes', 'consent',
+        'status', 'visitType', 'isDemo', 'createdAt', 'updatedAt'
+      ]) &&
+      isValidShortText(data.appointmentCode, 40) &&
+      isValidShortText(data.patientName, 120) &&
+      isValidPhone(data.phone) &&
+      isValidEmail(data.email) &&
+      isValidId(data.serviceId) &&
+      isValidShortText(data.serviceName, 160) &&
+      isValidId(data.therapistId) &&
+      isValidShortText(data.therapistName, 140) &&
+      isValidShortText(data.date, 20) &&
+      isValidShortText(data.time, 20) &&
+      isValidId(data.slotKey) &&
+      data.consent == true &&
+      data.patientType in ['New Patient', 'Existing Patient'] &&
+      data.visitType in ['Clinic Visit', 'Home Visit'] &&
+      data.status == 'Pending' &&
+      (!('age' in data) || (data.age is number && data.age >= 0 && data.age <= 125)) &&
+      (!('gender' in data) || isValidOptionalText(data.gender, 30)) &&
+      (!('reason' in data) || isValidOptionalText(data.reason, 800)) &&
+      (!('message' in data) || isValidOptionalText(data.message, 1500)) &&
+      (!('notes' in data) || isValidOptionalText(data.notes, 2000)) &&
+      (!('isDemo' in data) || data.isDemo is bool);
+    }
+
+    function isValidAppointmentUpdate(data) {
+      return isValidShortText(data.patientName, 120) &&
+      isValidPhone(data.phone) &&
+      isValidEmail(data.email) &&
+      isValidShortText(data.date, 20) &&
+      isValidShortText(data.time, 20) &&
+      data.status in ['Pending', 'Confirmed', 'Rescheduled', 'Completed', 'Cancelled', 'No Show'] &&
+      (!('notes' in data) || isValidOptionalText(data.notes, 2000));
+    }
+
+    function isValidSlotLock(data) {
+      return data.keys().hasAll(['date', 'time', 'therapistId', 'status']) &&
+      data.keys().hasOnly(['date', 'time', 'therapistId', 'appointmentId', 'status', 'createdAt']) &&
+      isValidShortText(data.date, 20) &&
+      isValidShortText(data.time, 20) &&
+      isValidId(data.therapistId) &&
+      data.status in ['Held', 'Booked', 'Blocked'] &&
+      (!('appointmentId' in data) || isValidOptionalText(data.appointmentId, 128));
+    }
+
+    function isValidEnquiryCreate(data) {
+      return data.keys().hasAll(['name', 'phone', 'email', 'subject', 'message', 'status']) &&
+      data.keys().hasOnly(['name', 'phone', 'email', 'subject', 'message', 'status', 'notes', 'isDemo', 'createdAt', 'updatedAt']) &&
+      isValidShortText(data.name, 120) &&
+      isValidPhone(data.phone) &&
+      isValidEmail(data.email) &&
+      isValidShortText(data.subject, 200) &&
+      isValidShortText(data.message, 3000) &&
+      data.status == 'New' &&
+      (!('notes' in data) || isValidOptionalText(data.notes, 2000)) &&
+      (!('isDemo' in data) || data.isDemo is bool);
+    }
+
+    function isValidEnquiryUpdate(data) {
+      return data.status in ['New', 'Contacted', 'Converted', 'Archived'] &&
+      (!('notes' in data) || isValidOptionalText(data.notes, 2000));
+    }
+
+    function isValidService(data) {
+      return data.keys().hasAll(['slug', 'title', 'category', 'shortDescription', 'active']) &&
+      isValidShortText(data.slug, 140) &&
+      isValidShortText(data.title, 140) &&
+      isValidShortText(data.category, 80) &&
+      isValidShortText(data.shortDescription, 400) &&
+      data.active is bool &&
+      (!('symptoms' in data) || isValidStringList(data.symptoms, 30)) &&
+      (!('causes' in data) || isValidStringList(data.causes, 30)) &&
+      (!('benefits' in data) || isValidStringList(data.benefits, 30)) &&
+      (!('overview' in data) || isValidOptionalText(data.overview, 5000)) &&
+      (!('imageUrl' in data) || isValidOptionalText(data.imageUrl, 600));
+    }
+
+    function isValidCondition(data) {
+      return data.keys().hasAll(['slug', 'title', 'category', 'overview', 'active']) &&
+      isValidShortText(data.slug, 140) &&
+      isValidShortText(data.title, 140) &&
+      isValidShortText(data.category, 100) &&
+      isValidShortText(data.overview, 4000) &&
+      data.active is bool &&
+      (!('symptoms' in data) || isValidStringList(data.symptoms, 30)) &&
+      (!('causes' in data) || isValidStringList(data.causes, 30)) &&
+      (!('treatmentApproaches' in data) || isValidStringList(data.treatmentApproaches, 30));
+    }
+
+    function isValidTherapist(data) {
+      return data.keys().hasAll(['slug', 'name', 'designation', 'qualification', 'active']) &&
+      isValidShortText(data.slug, 140) &&
+      isValidShortText(data.name, 120) &&
+      isValidShortText(data.designation, 120) &&
+      isValidShortText(data.qualification, 240) &&
+      data.active is bool &&
+      (!('languages' in data) || isValidStringList(data.languages, 15)) &&
+      (!('areasOfExpertise' in data) || isValidStringList(data.areasOfExpertise, 25)) &&
+      (!('biography' in data) || isValidOptionalText(data.biography, 4000));
+    }
+
+    function isValidBlog(data) {
+      return data.keys().hasAll(['slug', 'title', 'shortDescription', 'content', 'category', 'author', 'status']) &&
+      isValidShortText(data.slug, 160) &&
+      isValidShortText(data.title, 200) &&
+      isValidShortText(data.shortDescription, 600) &&
+      isValidShortText(data.content, 40000) &&
+      isValidShortText(data.category, 80) &&
+      isValidShortText(data.author, 120) &&
+      data.status in ['Draft', 'Published'] &&
+      (!('tags' in data) || isValidStringList(data.tags, 20));
+    }
+
+    function isValidNotificationCreate(data) {
+      return data.keys().hasAll(['title', 'message', 'type', 'read']) &&
+      data.keys().hasOnly(['title', 'message', 'channel', 'type', 'read', 'relatedId', 'createdAt']) &&
+      isValidShortText(data.title, 180) &&
+      isValidShortText(data.message, 600) &&
+      isValidShortText(data.type, 60) &&
+      data.read == false;
+    }
+
+    // Staff / Admins collection
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && (isStaff() || (isSignedIn() && request.auth.uid == uid));
+      allow list: if isSuperAdmin() || isContentAdmin();
+      allow create, update, delete: if isValidId(uid) && isSuperAdmin();
+    }
+
+    // Public catalog collections
+    match /services/{serviceId} {
+      allow get: if isValidId(serviceId) && (existing().active == true || isContentAdmin());
+      allow list: if existing().active == true || isContentAdmin();
+      allow create: if isValidId(serviceId) && isContentAdmin() && isValidService(incoming());
+      allow update: if isValidId(serviceId) && isContentAdmin() && isValidService(incoming());
+      allow delete: if isValidId(serviceId) && isContentAdmin();
+    }
+
+    match /conditions/{conditionId} {
+      allow get: if isValidId(conditionId) && (existing().active == true || isContentAdmin());
+      allow list: if existing().active == true || isContentAdmin();
+      allow create: if isValidId(conditionId) && isContentAdmin() && isValidCondition(incoming());
+      allow update: if isValidId(conditionId) && isContentAdmin() && isValidCondition(incoming());
+      allow delete: if isValidId(conditionId) && isContentAdmin();
+    }
+
+    match /therapists/{therapistId} {
+      allow get: if isValidId(therapistId) && (existing().active == true || isContentAdmin());
+      allow list: if existing().active == true || isContentAdmin();
+      allow create: if isValidId(therapistId) && isContentAdmin() && isValidTherapist(incoming());
+      allow update: if isValidId(therapistId) && isContentAdmin() && isValidTherapist(incoming());
+      allow delete: if isValidId(therapistId) && isContentAdmin();
+    }
+
+    // Non-PII slot lock collection for dynamic double-booking prevention
+    match /appointment_slots/{slotKey} {
+      allow get: if isValidId(slotKey);
+      allow list: if true;
+      allow create: if isValidId(slotKey) && isValidSlotLock(incoming()) && (
+        isBookingStaff() || (
+          incoming().status == 'Booked' &&
+          incoming().appointmentId is string &&
+          incoming().appointmentId.size() > 0 &&
+          existsAfter(/databases/$(database)/documents/appointments/$(incoming().appointmentId))
+        )
+      );
+      allow update: if isValidId(slotKey) && isBookingStaff() && isValidSlotLock(incoming());
+      allow delete: if isValidId(slotKey) && isBookingStaff();
+    }
+
+    // Appointments (PII strictly restricted to staff/admins)
+    match /appointments/{appointmentId} {
+      allow get: if isValidId(appointmentId) && isStaff();
+      allow list: if isBookingStaff() || (
+        isStaff() && existing().therapistId == get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.therapistId
+      );
+      allow create: if isValidId(appointmentId) && (
+        isBookingStaff() || (
+          isValidAppointmentCreate(incoming()) &&
+          !exists(/databases/$(database)/documents/appointment_slots/$(incoming().slotKey)) &&
+          existsAfter(/databases/$(database)/documents/appointment_slots/$(incoming().slotKey))
+        )
+      );
+      allow update: if isValidId(appointmentId) && isValidAppointmentUpdate(incoming()) && (
+        isBookingStaff() || (
+          isStaff() &&
+          existing().therapistId == get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.therapistId &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'notes', 'updatedAt'])
+        )
+      );
+      allow delete: if isValidId(appointmentId) && isContentAdmin();
+    }
+
+    // Contact Enquiries (PII strictly restricted to staff/admins)
+    match /enquiries/{enquiryId} {
+      allow get: if isValidId(enquiryId) && isBookingStaff();
+      allow list: if isBookingStaff();
+      allow create: if isValidId(enquiryId) && isValidEnquiryCreate(incoming());
+      allow update: if isValidId(enquiryId) && isBookingStaff() && isValidEnquiryUpdate(incoming());
+      allow delete: if isValidId(enquiryId) && isContentAdmin();
+    }
+
+    // Blogs & Categories
+    match /blogs/{blogId} {
+      allow get: if isValidId(blogId) && (existing().status == 'Published' || isContentAdmin());
+      allow list: if existing().status == 'Published' || isContentAdmin();
+      allow create: if isValidId(blogId) && isContentAdmin() && isValidBlog(incoming());
+      allow update: if isValidId(blogId) && isContentAdmin() && isValidBlog(incoming());
+      allow delete: if isValidId(blogId) && isContentAdmin();
+    }
+
+    match /blog_categories/{categoryId} {
+      allow get: if isValidId(categoryId);
+      allow list: if true;
+      allow create, update, delete: if isValidId(categoryId) && isContentAdmin();
+    }
+
+    // Testimonials (only approved+published visible publicly)
+    match /testimonials/{testimonialId} {
+      allow get: if isValidId(testimonialId) && ((existing().approved == true && existing().published == true) || isContentAdmin());
+      allow list: if (existing().approved == true && existing().published == true) || isContentAdmin();
+      allow create, update, delete: if isValidId(testimonialId) && isContentAdmin();
+    }
+
+    // Gallery
+    match /gallery/{itemId} {
+      allow get: if isValidId(itemId) && (existing().published == true || isContentAdmin());
+      allow list: if existing().published == true || isContentAdmin();
+      allow create, update, delete: if isValidId(itemId) && isContentAdmin();
+    }
+
+    // FAQs
+    match /faqs/{faqId} {
+      allow get: if isValidId(faqId) && (existing().active == true || isContentAdmin());
+      allow list: if existing().active == true || isContentAdmin();
+      allow create, update, delete: if isValidId(faqId) && isContentAdmin();
+    }
+
+    // Packages
+    match /packages/{packageId} {
+      allow get: if isValidId(packageId) && (existing().active == true || isContentAdmin());
+      allow list: if existing().active == true || isContentAdmin();
+      allow create, update, delete: if isValidId(packageId) && isContentAdmin();
+    }
+
+    // Home Physiotherapy Areas
+    match /home_visit_areas/{areaId} {
+      allow get: if isValidId(areaId) && (existing().active == true || isContentAdmin());
+      allow list: if existing().active == true || isContentAdmin();
+      allow create, update, delete: if isValidId(areaId) && isContentAdmin();
+    }
+
+    // Media Library
+    match /media/{mediaId} {
+      allow get: if isValidId(mediaId) && isContentAdmin();
+      allow list: if isContentAdmin();
+      allow create, update, delete: if isValidId(mediaId) && isContentAdmin();
+    }
+
+    // Website CMS Content & Settings
+    match /website_content/{docId} {
+      allow get: if isValidId(docId);
+      allow list: if true;
+      allow create, update, delete: if isValidId(docId) && isContentAdmin();
+    }
+
+    // Notifications (admin read/manage, public create on booking/enquiry)
+    match /notifications/{notifId} {
+      allow get: if isValidId(notifId) && isStaff();
+      allow list: if isStaff();
+      allow create: if isValidId(notifId) && (isStaff() || isValidNotificationCreate(incoming()));
+      allow update: if isValidId(notifId) && isStaff();
+      allow delete: if isValidId(notifId) && isContentAdmin();
+    }
+
+    // Immutable Audit Logs
+    match /audit_logs/{logId} {
+      allow get: if isValidId(logId) && isContentAdmin();
+      allow list: if isContentAdmin();
+      allow create: if isValidId(logId) && isStaff();
+      allow update, delete: if false;
+    }
+  }
+}
